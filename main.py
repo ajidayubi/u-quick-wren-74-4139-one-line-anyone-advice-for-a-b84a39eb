@@ -1,4 +1,8 @@
-"""Write one line of advice for someone starting over to /output/entry.txt."""
+"""Write one line of advice for someone starting over to /output/entry.txt.
+
+The line gives what ended a bounded moment of grief, then restores one
+ordinary morning: continuity, not a rebuilt life, is the first step.
+"""
 
 import os
 
@@ -9,6 +13,8 @@ LINE = (
 
 
 def main():
+    if not 1 <= len(LINE) <= 120:
+        raise ValueError("entry line must be 1 to 120 characters")
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
